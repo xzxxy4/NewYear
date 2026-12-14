@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كل عام وأنتم بخير</title>
+<meta name="claude:search" content="New Year greeting card in Arabic. A snowy rooftop at night with a Christmas tree, a couple on a bench, a city skyline and fireworks, all drawn as glowing coloured text characters like terminal ASCII art. Tap the sky to launch your own fireworks. Similar to a coded animation or a digital New Year's Eve e-card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#05060d;--fg:#f4e9c8;--gold:#ffc85a;--dim:#8d96b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05060d;--fg:#f4e9c8;--gold:#ffc85a;--dim:#8d96b8}}
+:root[data-theme="dark"]{--bg:#05060d;--fg:#f4e9c8;--gold:#ffc85a;--dim:#8d96b8}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg)}
+body{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;text-align:center}
+canvas{width:100%;max-width:720px;height:auto;display:block;cursor:pointer;touch-action:manipulation}
+.t{padding:14px 18px 22px;max-width:620px}
+h1{margin:0 0 8px;font-size:clamp(28px,8vw,44px);color:var(--gold);text-shadow:0 0 18px rgba(255,200,90,.45);animation:in 2.5s ease both}
+p{margin:6px 0;line-height:1.7;font-size:clamp(15px,4.2vw,19px);animation:in 3.5s ease both}
+.h{color:var(--dim);font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="c" width="720" height="640" aria-label="ألعاب نارية فوق سطح بيت بليلة رأس السنة"></canvas>
+<div class="t">
+<h1>كل عام وأنتم بخير ✨</h1>
+<p>سنة جديدة ٢٠٢٧، الله يجعلها سنة خير وصحة وفرح عليكم وعلى كل اللي تحبوهم.</p>
+<p class="h">دوس على السما وطلّع ألعابك النارية 🎆</p>
+</div>
+<script>
+const W=240,H=160,C=120,R=80,CW=6,CH=8,ROOF=124;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=rng(21),ri=(a,b)=>a+Math.floor(rnd()*(b-a));
+/* ---------- static scene ---------- */
+const sc=document.createElement('canvas');sc.width=W;sc.height=H;const g=sc.getContext('2d');
+let gr=g.createLinearGradient(0,0,0,ROOF);gr.addColorStop(0,'#040612');gr.addColorStop(1,'#1c2650');
+g.fillStyle=gr;g.fillRect(0,0,W,H);
+const WC=['#ffc85a','#f0aa46','#c8dcff'];
+function sky(t0,t1,col,wp,w0,w1){let x=-6;while(x<W){const w=ri(w0,w1),top=ri(t0,t1);g.fillStyle=col;g.fillRect(x,top,w,ROOF-top);
+ for(let wy=top+3;wy<ROOF-4;wy+=4)for(let wx=x+2;wx<x+w-3;wx+=4)if(rnd()<wp){g.fillStyle=WC[ri(0,3)];g.fillRect(wx,wy,2,2)}
+ x+=w+ri(0,3)}}
+sky(72,100,'#141c3c',.10,10,22);sky(88,108,'#0d1430',.2,12,26);sky(102,116,'#070b1c',.28,14,30);
+g.fillStyle='#242a40';g.fillRect(0,112,W,1);for(let x=2;x<W;x+=10)g.fillRect(x,112,1,ROOF-112);
+g.fillStyle='#464e6c';g.fillRect(0,ROOF,W,7);g.fillStyle='#d7e1f5';g.fillRect(0,ROOF-1,W,2);
+gr=g.createLinearGradient(0,ROOF+7,0,H);gr.addColorStop(0,'#6a76a0');gr.addColorStop(1,'#2c3454');g.fillStyle=gr;g.fillRect(0,ROOF+7,W,H);
+/* tree */
+const TX=34;g.fillStyle='#4a2c1a';g.fillRect(TX-2,116,4,10);
+for(let i=0;i<5;i++){const top=52+i*14,hw=8+i*5;g.fillStyle=i%2?'#10382a':'#17503a';g.beginPath();g.moveTo(TX,top);g.lineTo(TX-hw,top+20);g.lineTo(TX+hw,top+20);g.fill()}
+/* shed */
+g.fillStyle='#221e28';g.fillRect(188,92,30,38);g.fillStyle='#c8d4eb';g.fillRect(185,88,36,5);
+g.fillStyle='#ffb046';g.fillRect(196,100,14,14);g.fillStyle='#3c2c1e';g.fillRect(203,100,1,14);g.fillRect(196,107,14,1);
+/* bench + couple */
+g.fillStyle='#4a2c1a';g.fillRect(108,117,34,2);g.fillRect(110,119,2,5);g.fillRect(138,119,2,5);g.fillRect(108,106,2,11);
+g.fillStyle='#aa2832';g.fillRect(113,104,11,13);g.fillStyle='#e2ac3c';g.fillRect(127,104,11,13);
+g.fillStyle='#78323c';g.fillRect(113,111,25,6);
+g.fillStyle='#e6bea0';g.fillRect(116,98,6,6);g.fillRect(130,98,6,6);
+g.fillStyle='#281e1e';g.fillRect(116,97,6,3);g.fillStyle='#c8a046';g.fillRect(130,97,6,3);
+const bd=g.getImageData(0,0,W,H).data,base=new Float32Array(W*H*3);
+for(let i=0,j=0;i<bd.length;i+=4,j+=3){base[j]=bd[i];base[j+1]=bd[i+1];base[j+2]=bd[i+2]}
+const greens=[];
+for(let y=52;y<ROOF;y++)for(let x=14;x<56;x++){const j=(y*W+x)*3;if(base[j+1]>base[j]+18)greens.push([x,y,j])}
+for(const[x,y,j]of greens)if(rnd()<.12){base[j]=215;base[j+1]=228;base[j+2]=245}
+const LC=[[255,70,70],[255,200,80],[90,180,255],[120,255,140]];
+const lights=Array.from({length:38},()=>{const p=greens[ri(0,greens.length)];return{x:p[0],y:p[1],c:LC[ri(0,4)],f:2+rnd()*5,p:rnd()*6}});
+const stars=Array.from({length:70},()=>({x:ri(0,W),y:ri(0,80),b:.35+rnd()*.65,f:.8+rnd()*3,p:rnd()*6}));
+const flakes=Array.from({length:130},()=>({x:rnd()*W,y:rnd()*H,s:6+rnd()*10,dr:2+rnd()*3,f:.5+rnd(),p:rnd()*6}));
+/* ---------- drawing helpers ---------- */
+const buf=new Float32Array(W*H*3);
+function add(x,y,r,gg,b){x|=0;y|=0;if(x<0||y<0||x>=W||y>=H)return;const j=(y*W+x)*3;buf[j]+=r;buf[j+1]+=gg;buf[j+2]+=b}
+function addB(x,y,r,gg,b){x=Math.round(x);y=Math.round(y);add(x,y,r,gg,b);add(x+1,y,r,gg,b);add(x,y+1,r,gg,b);add(x+1,y+1,r,gg,b)}
+function glow(cx,cy,rad,r,gg,b,k){const R2=rad*rad/2.2;for(let y=Math.max(0,cy-rad|0);y<Math.min(H,cy+rad);y++)for(let x=Math.max(0,cx-rad|0);x<Math.min(W,cx+rad);x++){const d=(x-cx)*(x-cx)+(y-cy)*(y-cy),v=Math.exp(-d/R2)*k;if(v>.01){const j=(y*W+x)*3;buf[j]+=r*v;buf[j+1]+=gg*v;buf[j+2]+=b*v}}}
+/* ---------- fireworks ---------- */
+const PAL=[[255,90,90],[255,200,80],[110,190,255],[150,255,150],[255,130,230],[255,255,255]];
+let bursts=[];
+function spawn(t,cx,cy,delay){
+ const kind=ri(0,3),col=kind==2?[255,190,70]:PAL[ri(0,PAL.length)],n=kind==1?60:90,vx=[],vy=[],ph=[];
+ for(let i=0;i<n;i++){const a=rnd()*6.283,sp=kind==1?38:(kind==2?14+rnd()*20:16+rnd()*26);vx.push(Math.cos(a)*sp);vy.push(Math.sin(a)*sp);ph.push(rnd()*6)}
+ bursts.push({tl:t+(delay||0),t0:t+(delay||0)+.6,cx,cy,sx:cx+ri(-8,9),col,vx,vy,ph,k:kind==2?1.8:1.2,gv:kind==2?26:14,dur:kind==2?3.4:2.4})}
+function drawBurst(b,t){
+ const a=t-b.t0;
+ if(t<b.tl)return;
+ if(a<0){const p=(t-b.tl)/.6;for(let j=0;j<5;j++){const q=Math.max(0,p-j*.04),y=b.cy+(ROOF-b.cy)*(1-q)*(1-q),x=b.sx+(b.cx-b.sx)*q,v=255*(1-j/5);add(x,y,v,v*.85,v*.5)}return}
+ if(a>b.dur)return;
+ const life=1-a/b.dur,[r,gg,bl]=b.col;
+ glow(b.cx,b.cy,55,r,gg,bl,(a<.3?.6*(1-a/.3):0)+.14*life);
+ for(let i=0;i<b.vx.length;i++){for(let j=0;j<5;j++){const tau=a-j*.035;if(tau<0)continue;
+  const e=(1-Math.exp(-b.k*tau))/b.k,x=b.cx+b.vx[i]*e,y=b.cy+b.vy[i]*e+.5*b.gv*tau*tau,
+  v=Math.pow(life,1.4)*(1-j/5)*(.7+.3*Math.sin(tau*40+b.ph[i]));
+  addB(x,y,r*v,gg*v,bl*v)}}}
+/* ---------- ASCII renderer ---------- */
+const RAMP=" .,:;!vVT[]xXO0#@",RL=RAMP.length;
+const at=document.createElement('canvas');at.width=CW;at.height=CH;const ac=at.getContext('2d',{willReadFrequently:true});
+const mask=new Uint8Array(RL*CW*CH);
+ac.font="bold 10px 'DejaVu Sans Mono',Menlo,Consolas,monospace";ac.fillStyle='#fff';ac.textBaseline='alphabetic';
+for(let c=1;c<RL;c++){ac.clearRect(0,0,CW,CH);ac.fillText(RAMP[c],0,7);const d=ac.getImageData(0,0,CW,CH).data;for(let i=0;i<CW*CH;i++)mask[c*CW*CH+i]=d[i*4+3]}
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),OW=C*CW,img=ctx.createImageData(OW,R*CH),o=img.data;
+for(let i=3;i<o.length;i+=4)o[i]=255;
+function render(t){
+ buf.set(base);
+ for(const s of stars){const v=s.b*(.55+.45*Math.sin(t*s.f+s.p))*210;add(s.x,s.y,v,v,v*1.05)}
+ const sp=.85+.15*Math.sin(t*3);glow(TX,48,13,255,200,90,sp);addB(TX-1,46,255,230,140);
+ for(const l of lights){const on=Math.sin(t*l.f+l.p)>-.2?1:.25;addB(l.x,l.y,l.c[0]*on,l.c[1]*on,l.c[2]*on)}
+ glow(203,107,28,255,150,50,.28*(.92+.08*Math.sin(t*5)));
+ bursts=bursts.filter(b=>t<b.t0+b.dur);for(const b of bursts)drawBurst(b,t);
+ for(const f of flakes){const x=((f.x+f.dr*Math.sin(t*f.f+f.p))%W+W)%W,y=(f.y+f.s*t)%H;add(x,y,235,240,255)}
+ for(let cy=0;cy<R;cy++)for(let cx=0;cx<C;cx++){
+  const p0=(cy*2*W+cx*2)*3,p2=p0+W*3;
+  const r=(buf[p0]+buf[p0+3]+buf[p2]+buf[p2+3])/4,gg=(buf[p0+1]+buf[p0+4]+buf[p2+1]+buf[p2+4])/4,b=(buf[p0+2]+buf[p0+5]+buf[p2+2]+buf[p2+5])/4;
+  const lum=Math.min(1,(.299*r+.587*gg+.114*b)/255),ci=Math.min(RL-1,(Math.pow(lum,.6)*RL*1.5)|0);
+  const cr=Math.min(255,r*2.1),cg=Math.min(255,gg*2.1),cb=Math.min(255,b*2.1);
+  for(let yy=0;yy<CH;yy++){let k=((cy*CH+yy)*OW+cx*CW)*4;const sl=yy&1?.72:1,mo=ci*CW*CH+yy*CW;
+   for(let xx=0;xx<CW;xx++,k+=4){const m=ci?mask[mo+xx]/255*sl:0;o[k]=cr*m;o[k+1]=cg*m;o[k+2]=cb*m}}}
+ ctx.putImageData(img,0,0)}
+/* ---------- loop & interaction ---------- */
+let next=0,last=0;const t00=performance.now();
+function loop(now){requestAnimationFrame(loop);if(now-last<41)return;last=now;const t=(now-t00)/1000;
+ if(t>=next){spawn(t,ri(40,200),ri(18,70));next=t+.9+Math.random()*1.5}
+ render(t)}
+spawn(0,70,40,.2);spawn(0,170,30,1.1);
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),t=(performance.now()-t00)/1000;
+ spawn(t,Math.max(10,Math.min(W-10,(e.clientX-r.left)/r.width*W)),Math.max(14,Math.min(90,(e.clientY-r.top)/r.height*H)))});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
